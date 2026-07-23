@@ -3,234 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stinto Stephen | Creative Portfolio</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Stinto Stephen | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --accent: #ffcc70;
-            --glass: rgba(255, 255, 255, 0.1);
-            --border: rgba(255, 255, 255, 0.15);
+            --dark: #050507;
+            --light: #ffffff;
+            --accent: #ff3c00;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--dark); color: white; overflow-x: hidden; }
 
-        body {
-            /* Background colors balanced for black ant visibility */
-            background: linear-gradient(-45deg, #3a6186, #89253e, #2c3e50, #4ca1af);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: white;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* ANT STYLE */
+        /* ---------------- ANT STYLES (Scoped) ---------------- */
         .ant {
             position: absolute;
-            width: 26px;
+            width: 22px;
             z-index: 1;
-            pointer-events: auto; /* Changed to auto so they can detect mouse */
-            opacity: 0.85;
-            filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.3));
-            transition: transform 0.2s ease-out; /* Smooth reaction to mouse */
+            pointer-events: none;
+            opacity: 0.6;
+            filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.5));
         }
 
         @keyframes moveDown {
-            0% { top: -100px; transform: rotate(180deg); }
+            0% { top: -50px; transform: rotate(180deg); }
             100% { top: 100%; transform: rotate(180deg); }
         }
 
         @keyframes moveUp {
             0% { top: 100%; transform: rotate(0deg); }
-            100% { top: -100px; transform: rotate(0deg); }
+            100% { top: -50px; transform: rotate(0deg); }
         }
 
-        /* NAVIGATION */
+        /* ---------------- SMOOTH SCROLL REVEAL ---------------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------------- NAVBAR ---------------- */
         nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 5%;
-            background: rgba(0,0,0,0.4);
-            backdrop-filter: blur(15px);
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            padding: 12px 35px; border-radius: 50px; backdrop-filter: blur(20px);
+            background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border);
+            z-index: 1000;
         }
+        nav ul { display: flex; gap: 25px; list-style: none; }
+        nav a { text-decoration: none; color: #bbb; font-weight: 500; font-size: 14px; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
+        
 
-        /* CONTENT CONTAINERS */
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            margin: auto;
-            padding: 140px 0 80px;
+        /* ---------------- HERO (ANIMATED MESH BG) ---------------- */
+        .hero { 
             position: relative;
-            z-index: 5;
-        }
-
-        .hero, .skills {
-            background: var(--glass);
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            backdrop-filter: blur(12px);
-            padding: 50px;
-            margin-bottom: 40px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            transition: 0.3s;
-        }
-
-        .hero:hover, .skills:hover {
-            border-color: var(--accent);
-        }
-
-        .hero {
+            min-height: 100vh;
+            text-align: center; 
+            background: #050507; 
+            overflow: hidden;
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 40px;
         }
 
-        .profile-img {
-            width: 220px;
-            height: 220px;
+        .bg-blob {
+            position: absolute;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(255,60,0,0.1) 0%, rgba(0,0,0,0) 70%);
             border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--accent);
-            box-shadow: 0 0 25px rgba(255,204,112,0.3);
+            z-index: 0;
+            filter: blur(50px);
+            animation: moveMesh 15s infinite alternate ease-in-out;
+        }
+        .blob-2 {
+            background: radial-gradient(circle, rgba(100,100,255,0.05) 0%, rgba(0,0,0,0) 70%);
+            width: 500px; height: 500px;
+            animation-duration: 20s;
+            animation-delay: -5s;
         }
 
-        .hero-text h1 { font-size: 3rem; margin-bottom: 5px; }
-        .hero-text h2 { color: var(--accent); font-weight: 400; margin-bottom: 20px; }
+        @keyframes moveMesh {
+            0% { transform: translate(-30%, -20%) scale(1); }
+            50% { transform: translate(30%, 20%) scale(1.1); }
+            100% { transform: translate(-10%, 40%) scale(1); }
+        }
 
-        .social a {
-            color: white;
-            font-size: 24px;
-            margin-right: 20px;
-            transition: 0.3s ease;
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-size: clamp(50px, 10vw, 120px); font-weight: 900; letter-spacing: -4px; line-height: 0.85; }
+        
+        .floating-img { 
+            width: 300px; margin: 20px auto; 
+            filter: drop-shadow(0 0 30px rgba(255,60,0,0.2));
+            animation: heroFloat 5s ease-in-out infinite; 
+        }
+        @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+
+        .social-dock { margin-top: 30px; }
+        .social-dock a {
             display: inline-block;
+            margin: 0 15px;
+            color: #ffffff;
+            font-size: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0.7;
         }
-        .social a:hover { color: var(--accent); transform: translateY(-5px); }
+        .social-dock a:hover { color: var(--accent); opacity: 1; transform: translateY(-8px) scale(1.2); }
 
-        .skills h2 { text-align: center; margin-bottom: 30px; font-size: 2rem; }
-        .skills-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        /* ---------------- ABOUT (B&W CENTERED + ANTS) ---------------- */
+        .about-section {
+            position: relative;
+            background-image: url('background.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* Contains ants */
+        }
 
-        .skill-box {
-            padding: 12px 25px;
-            background: rgba(0,0,0,0.3);
-            border: 1px solid var(--border);
-            border-radius: 15px;
+        .about-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: grayscale(100%);
+            z-index: 1;
+        }
+
+        .glass-box {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            text-align: center;
+        }
+
+        /* ---------------- PROJECTS ---------------- */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .project-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px; padding: 15px; transition: 0.5s; overflow: hidden;
+        }
+        .project-card:hover { transform: scale(1.02); border-color: var(--accent); }
+        .project-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 18px; }
+
+        /* ---------------- ACADEMICS (WHITE BG + ANTS) ---------------- */
+        .academic-section { 
+            position: relative;
+            background: var(--light); 
+            color: var(--dark); 
+            padding: 100px 10%;
+            overflow: hidden; /* Contains ants */
+        }
+        .edu-container { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
+        .edu-card {
+            background: #f1f1f1;
+            padding: 40px; 
+            border-radius: 30px; 
+            margin-bottom: 30px;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+        .edu-card:hover { transform: translateX(30px); background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .edu-card::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; height: 100%; width: 5px;
+            background: var(--accent);
+            transform: scaleY(0);
             transition: 0.3s;
         }
+        .edu-card:hover::after { transform: scaleY(1); }
 
-        .skill-box:hover {
-            background: var(--accent);
-            color: #000;
-            transform: scale(1.1);
+        .loader-ring {
+            display: inline-block; width: 15px; height: 15px;
+            border: 3px solid var(--accent); border-radius: 50%;
+            border-top-color: transparent; animation: spin 0.8s linear infinite; margin-right: 10px;
         }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        footer {
-            text-align: center;
-            padding: 40px;
-            opacity: 0.6;
-            font-size: 0.9rem;
-            position: relative;
-            z-index: 5;
-        }
+        footer { padding: 40px; text-align: center; font-size: 13px; color: #666; background: #000; position: relative; z-index: 2;}
+
     </style>
 </head>
 <body>
 
 <nav>
-    <div style="font-weight:700; letter-spacing: 1px;">STINTO STEPHEN</div>
+    <ul>
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#education">Education</a></li>
+    </ul>
 </nav>
 
-<div class="container">
-    <section class="hero">
-        <img src="profile.jpg" alt="Stinto Stephen" class="profile-img">
-        <div class="hero-text">
-            <h1>Stinto Stephen</h1>
-            <h2>Creative Designer</h2>
-            <p>Crafting visual stories through modern graphic design, branding, and digital art. Elevating brands with precision and passion.</p>
-            <div class="social">
-                <a href="https://github.com/stintostephen" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/stintostephenn" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/stinto-stephen-580463272?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:stintostephen369@gmail.com"><i class="fas fa-envelope"></i></a>
+<section class="hero" id="intro">
+    <div class="bg-blob"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div class="hero-content reveal">
+        <p style="text-transform: uppercase; letter-spacing: 5px; color: #888; margin-bottom: 10px;">Creative Graphic Designer</p>
+        <h1>STINTO<br>STEPHEN</h1>
+        <img src="cartoon.png" class="floating-img" alt="Stinto">
+        <div class="social-dock">
+            <a href="https://github.com/stintostephen" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://instagram.com/stintostephenn" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/stinto-stephen-580463272?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:stintostephen369@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="glass-box reveal">
+        <h2 style="font-size: 40px; margin-bottom: 20px; font-weight: 900;">ABOUT ME</h2>
+        <p style="font-size: 18px; line-height: 1.8; font-weight: 300; opacity: 0.9;">
+            "Hi, I’m <b>Stinto Stephen </b>. I’m a designer who lives for a great poster. Whether it’s for an event, a movie, or a brand, I love creating that one big image that stops people in their tracks. I take your message and turn it into something people actually want to hang on their walls."
+        </p>
+    </div>
+</section>
+
+<section class="reveal" id="projects" style="padding: 100px 10%;">
+    <h2 style="font-size: 50px; margin-bottom: 40px;">SELECTED WORKS</h2>
+    <div class="project-grid">
+        <div class="project-card"><img src="1000066054.png"></div>
+        <div class="project-card"><img src="1000155987.png"></div>
+        <div class="project-card"><img src="1000156205.png"></div>
+    </div>
+</section>
+
+<section class="academic-section reveal" id="education">
+    <h2 style="font-size: 50px; margin-bottom: 60px; text-align: center; letter-spacing: -2px;">ACADEMICS</h2>
+    <div class="edu-container">
+        <div class="edu-card">
+            <h3 style="font-size: 24px;">Sacred Heart Higher Secondary School</h3>
+            <p style="color: #666; margin-top: 5px;">10th Standard | Payyavoor</p>
+        </div>
+        <div class="edu-card">
+            <h3 style="font-size: 24px;">Govt. Polytechnic College</h3>
+            <p style="color: #666; margin-top: 5px;">Diploma in Computer Engineering | Mananthavady</p>
+        </div>
+        <div class="edu-card" style="border-bottom: 4px solid var(--accent);">
+            <div style="margin-bottom: 15px;">
+                <div class="loader-ring"></div>
+                <span style="color: var(--accent); font-weight: 800; font-size: 12px; text-transform: uppercase;">Current Journey</span>
             </div>
+            <h3 style="font-size: 28px;">Vimal Jyothi Engineering College</h3>
+            <p style="color: #666; margin-top: 5px;">B.Tech in Computer Science & Engineering | Chemperi</p>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="skills">
-        <h2>Expertise</h2>
-        <div class="skills-grid">
-            <div class="skill-box">Poster Design</div>
-            <div class="skill-box">Brand Identity</div>
-            <div class="skill-box">Social Media Design</div>
-            <div class="skill-box">Adobe Photoshop</div>
-            <div class="skill-box">Illustrator</div>
-            <div class="skill-box">UI Design</div>
-        </div>
-    </section>
-
-    <footer>
-        © 2026 Stinto Stephen | Designed for the Digital Age
-    </footer>
-</div>
+<footer>
+    <p>&copy; 2026 STINTO STEPHEN. ALL RIGHTS RESERVED.</p>
+</footer>
 
 <script>
-function createAnt(direction) {
-    const ant = document.createElement("img");
-    ant.src = "ant.png"; 
-    ant.className = "ant";
+    // Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    ant.style.left = Math.random() * 95 + "vw";
+    // ANT GENERATOR FUNCTION
+    function createAnt(containerId, direction) {
+        const container = document.getElementById(containerId);
+        const ant = document.createElement("img");
+        ant.src = "ant.png"; 
+        ant.className = "ant";
 
-    const speed = 25 + Math.random() * 20;
-    const delay = Math.random() * -50;
+        ant.style.left = Math.random() * 95 + "%";
+        const speed = 12 + Math.random() * 10;
+        const delay = Math.random() * -20;
 
-    if(direction === "down"){
-        ant.style.animation = `moveDown ${speed}s linear infinite`;
-    } else {
-        ant.style.animation = `moveUp ${speed}s linear infinite`;
+        if(direction === "down"){
+            ant.style.animation = `moveDown ${speed}s linear infinite`;
+        } else {
+            ant.style.animation = `moveUp ${speed}s linear infinite`;
+        }
+        
+        ant.style.animationDelay = delay + "s";
+        container.appendChild(ant);
     }
 
-    ant.style.animationDelay = delay + "s";
-
-    // MOUSE INTERACTION: Run away effect
-    ant.addEventListener('mousemove', () => {
-        ant.style.transition = "0.2s";
-        ant.style.filter = "invert(1) scale(1.5)"; // Turns white and grows when "scared"
-        setTimeout(() => {
-            ant.style.filter = "invert(0) scale(1)";
-        }, 500);
+    // Initialize ants only for specific sections
+    const targetSections = ["about", "education"];
+    targetSections.forEach(id => {
+        for(let i=0; i<8; i++){
+            createAnt(id, "down");
+            createAnt(id, "up");
+        }
     });
-
-    document.body.appendChild(ant);
-}
-
-// Generate 30 ants
-for(let i=0; i<15; i++){
-    createAnt("down");
-    createAnt("up");
-}
 </script>
 
 </body>
